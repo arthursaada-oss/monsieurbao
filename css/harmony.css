@@ -135,16 +135,19 @@
 }
 
 .home-page .hero__bg {
-  filter: saturate(0.78) contrast(1.04);
-  opacity: 0.72;
+  background-image: url('../images/hero-baos-banc.jpg');
+  background-position: center 60%;
+  filter: none;
+  opacity: 1;
 }
 
 .home-page .hero__bg::after {
-  background:
-    linear-gradient(90deg, rgba(37, 55, 47, 0.36), rgba(37, 55, 47, 0.05)),
-    linear-gradient(180deg, rgba(245, 238, 227, 0.1), rgba(37, 55, 47, 0.2));
+  background: linear-gradient(180deg, rgba(18, 22, 19, 0.16), rgba(18, 22, 19, 0.28));
 }
 
+@media (max-width: 900px) {
+  .home-page .hero__bg { background-position: 82% center; }
+}
 .home-page .hero__content {
   background: rgba(248, 243, 234, 0.93);
   border: 1px solid rgba(32, 36, 31, 0.16);
