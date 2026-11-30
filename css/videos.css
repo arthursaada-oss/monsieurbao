@@ -1,0 +1,176 @@
+/* Monsieur Bao — section vidéo en carrousel avec titres */
+
+.home-videos {
+  --home-accent: #cb6e32;
+  background: var(--home-cream, #f5eee3);
+  padding: clamp(5rem, 9vw, 8rem) 0;
+}
+
+.home-videos__inner { margin: 0 auto; max-width: 75rem; padding: 0 clamp(1.25rem, 5vw, 2rem); }
+
+/* En-tête de section */
+.home-eyebrow {
+  align-items: center;
+  color: var(--home-accent);
+  display: flex;
+  font-size: 0.68rem;
+  font-weight: 700;
+  gap: 0.65rem;
+  letter-spacing: 0.14em;
+  margin: 0 0 1.25rem;
+  text-transform: uppercase;
+}
+
+.home-eyebrow span {
+  background: currentColor;
+  border-radius: 50%;
+  flex: none;
+  height: 0.55rem;
+  width: 0.55rem;
+}
+
+.home-section-head { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+
+.home-section-head__row {
+  align-items: end;
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: minmax(0, 1.2fr) minmax(15rem, 0.55fr);
+}
+
+.home-section-head h2 {
+  color: var(--home-ink, #20241f);
+  font-family: var(--font-heading);
+  font-size: clamp(3rem, 6vw, 5.8rem);
+  font-weight: 600;
+  letter-spacing: -0.07em;
+  line-height: 0.9;
+  margin: 0;
+}
+
+.home-section-head h2 em { color: var(--home-accent); font-weight: 400; }
+
+.home-section-head__aside {
+  border-left: 1px solid rgba(32, 36, 31, 0.28);
+  display: grid;
+  gap: 1.1rem;
+  justify-items: start;
+  padding-left: 1.2rem;
+}
+
+.home-section-head__aside p { color: #62645e; font-size: 0.96rem; line-height: 1.65; margin: 0; }
+
+.home-btn {
+  align-items: center;
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: 0.82rem;
+  font-weight: 700;
+  gap: 0.6rem;
+  padding: 0.8rem 1.15rem;
+  transition: background 200ms ease, transform 200ms ease;
+  white-space: nowrap;
+}
+
+.home-btn--dark { background: var(--home-ink, #20241f); color: #fff8ee; }
+.home-btn--dark:hover { background: var(--home-accent); color: #fff; text-decoration: none; transform: translateY(-2px); }
+
+/* Carrousel */
+.video-rail__controls {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1.2rem;
+}
+
+.video-rail__count {
+  color: rgba(32, 36, 31, 0.6);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.video-rail__controls div { display: flex; gap: 0.5rem; }
+
+.video-rail__btn {
+  align-items: center;
+  background: transparent;
+  border: 1px solid rgba(32, 36, 31, 0.3);
+  border-radius: 50%;
+  color: var(--home-ink, #20241f);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 1.1rem;
+  height: 3rem;
+  justify-content: center;
+  transition: background 180ms ease, color 180ms ease, opacity 180ms ease;
+  width: 3rem;
+}
+
+.video-rail__btn:hover:not(:disabled) { background: var(--home-ink, #20241f); color: #fff8ee; }
+.video-rail__btn:disabled { cursor: default; opacity: 0.3; }
+
+.video-rail__track {
+  display: grid;
+  gap: 1rem;
+  grid-auto-columns: clamp(13rem, 21vw, 16.5rem);
+  grid-auto-flow: column;
+  list-style: none;
+  margin: 0 calc(-1 * clamp(1.25rem, 5vw, 2rem));
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 0.5rem clamp(1.25rem, 5vw, 2rem) 1.5rem;
+  scroll-padding-inline: clamp(1.25rem, 5vw, 2rem);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.video-rail__track::-webkit-scrollbar { display: none; }
+.video-rail__track:focus-visible { outline: 2px solid var(--home-accent); outline-offset: 4px; }
+
+.video-rail__item {
+  background: var(--home-green, #25372f);
+  border-radius: 1.4rem;
+  padding: 0.4rem;
+  position: relative;
+  scroll-snap-align: start;
+  transition: transform 260ms ease, box-shadow 260ms ease;
+}
+
+.video-rail__item:hover { box-shadow: 0 1.4rem 2.8rem rgba(32, 36, 31, 0.2); transform: translateY(-4px); }
+
+.video-rail__player {
+  aspect-ratio: 9 / 16;
+  background: #1b2420;
+  border-radius: 1.05rem;
+  display: block;
+  object-fit: cover;
+  width: 100%;
+}
+
+.video-rail__label {
+  background: rgba(255, 250, 241, 0.94);
+  border-radius: 999px;
+  color: var(--home-ink, #20241f);
+  font-size: 0.6rem;
+  font-weight: 800;
+  left: 1.05rem;
+  letter-spacing: 0.1em;
+  padding: 0.35rem 0.65rem;
+  pointer-events: none;
+  position: absolute;
+  text-transform: uppercase;
+  top: 1.05rem;
+  transition: opacity 200ms ease;
+}
+
+.video-rail__item.is-playing .video-rail__label { opacity: 0; }
+
+@media (max-width: 900px) {
+  .home-section-head__row { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 540px) {
+  .video-rail__track { grid-auto-columns: 70vw; }
+}

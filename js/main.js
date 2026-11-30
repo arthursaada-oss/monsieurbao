@@ -183,6 +183,38 @@
     });
   });
 
+  // --- Carrousel vidéo : flèches + une seule vidéo lue à la fois
+  document.querySelectorAll('[data-rail]').forEach(function (rail) {
+    var track = rail.querySelector('[data-rail-track]');
+    var prev = rail.querySelector('[data-rail-prev]');
+    var next = rail.querySelector('[data-rail-next]');
+    if (!track) return;
+
+    function step() {
+      var item = track.querySelector('li');
+      return item ? (item.getBoundingClientRect().width + 16) * 2 : track.clientWidth * 0.8;
+    }
+    function update() {
+      var max = track.scrollWidth - track.clientWidth - 2;
+      if (prev) prev.disabled = track.scrollLeft <= 2;
+      if (next) next.disabled = track.scrollLeft >= max;
+    }
+    if (prev) prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
+    if (next) next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+
+    var players = track.querySelectorAll('video');
+    players.forEach(function (video) {
+      video.addEventListener('play', function () {
+        players.forEach(function (other) { if (other !== video && !other.paused) other.pause(); });
+        video.closest('li').classList.add('is-playing');
+      });
+      video.addEventListener('pause', function () { video.closest('li').classList.remove('is-playing'); });
+    });
+  });
+
   // --- Couverture vidéo sur mobile : première frame si pas de poster
   document.querySelectorAll('.temoignages-video__player').forEach(function (video) {
     if (video.poster && video.poster.trim() !== '') return;
