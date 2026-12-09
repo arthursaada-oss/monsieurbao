@@ -53,9 +53,13 @@
 
   <main>
     <section class="hero" id="accueil">
-      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="hero__bg" aria-hidden="true">
+        <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="images/hero-baos-banc.jpg" disablepictureinpicture>
+          <source src="videos/hero-bao-vapeur-mobile.mp4" type="video/mp4" media="(max-width: 700px) and (orientation: portrait)">
+          <source src="videos/hero-bao-vapeur.mp4" type="video/mp4">
+        </video>
+      </div>
       <div class="hero__content">
-        <img src="images/logo-hero.png" alt="Monsieur Bao" class="hero__logo">
         <h1 class="hero__title">Les vrais <span class="hero__title--caps">BAO.</span><br><em>Faits chaque jour.</em><br><em>Sans compromis.</em></h1>
         <p class="hero__subtitle">Créateurs français de baos</p>
       </div>
