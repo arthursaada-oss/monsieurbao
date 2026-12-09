@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
+  <title>Monsieur Bao — Test scroll vidéo</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Monsieur Bao, créateurs français de baos : brioches moelleuses cuites à la vapeur et recettes salées ou sucrées imaginées en restaurant, au rayon frais et surgelé.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/story.css">
+  <link rel="stylesheet" href="css/recipes.css">
+  <link rel="stylesheet" href="css/commitments.css">
+  <link rel="stylesheet" href="css/harmony.css?v=5">
+  <link rel="stylesheet" href="css/videos.css">
+  <link rel="preload" as="image" href="scroll-frames/desktop/001.webp" media="(min-aspect-ratio: 1/1)">
+  <link rel="preload" as="image" href="scroll-frames/mobile/001.webp" media="(max-aspect-ratio: 1/1)">
+  <link rel="stylesheet" href="css/scrolly.css?v=1">
+</head>
+<body class="home-page scrolly-page">
+  <header class="header" id="header">
+    <a href="#" class="header__logo" aria-label="Monsieur Bao accueil">
+      <img src="images/logo.png" alt="Monsieur Bao">
+    </a>
+    <button class="header__burger" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="header__nav">
+      <a href="#accueil">Accueil</a>
+      <a href="#recettes">Nos recettes</a>
+      <a href="#engagements">Nos engagements</a>
+      <a href="#trouver">Trouver nos produits</a>
+      <a href="revendeur.html">Devenir revendeur</a>
+      <a href="blog.html">Blog</a>
+      <a href="#contact">Nous contacter</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="scrolly" id="accueil" data-scrolly data-frames="257" aria-label="Monsieur Bao, du pétrissage à la vapeur">
+      <div class="scrolly__stage">
+        <img class="scrolly__fallback" src="scroll-frames/desktop/001.webp" alt="" aria-hidden="true">
+        <canvas class="scrolly__canvas" aria-hidden="true"></canvas>
+        <div class="scrolly__shade" aria-hidden="true"></div>
+
+        <div class="scrolly__chapter scrolly__chapter--hero" data-from="0" data-to="0.12">
+          <p class="scrolly__eyebrow">Créateurs français de baos</p>
+          <h1 class="scrolly__title">Les vrais <span class="scrolly__caps">BAO.</span><br><em>Faits chaque jour.</em><br><em>Sans compromis.</em></h1>
+          <p class="scrolly__hint" aria-hidden="true"><span></span> Faites défiler</p>
+        </div>
+
+        <div class="scrolly__chapter" data-from="0.15" data-to="0.29">
+          <p class="scrolly__kicker">01 · La pâte</p>
+          <h2 class="scrolly__heading">Une brioche <em>moelleuse.</em></h2>
+          <p>Notre pâte est préparée chaque jour et cuite à la vapeur pour une texture douce et nuageuse.</p>
+        </div>
+
+        <div class="scrolly__chapter" data-from="0.32" data-to="0.50">
+          <p class="scrolly__kicker">02 · Le geste</p>
+          <h2 class="scrolly__heading">Du geste du chef<br><em>à votre quotidien.</em></h2>
+          <p>Des recettes testées en service dans nos cinq restaurants de dim sum et de baos, pensées pour être généreuses dès la première bouchée.</p>
+        </div>
+
+        <div class="scrolly__chapter" data-from="0.54" data-to="0.71">
+          <p class="scrolly__kicker">03 · La vapeur</p>
+          <h2 class="scrolly__heading">Cuite à la <em>vapeur.</em></h2>
+          <p>La vapeur fait gonfler le bao et préserve les saveurs, sans ajout de matière grasse.</p>
+        </div>
+
+        <div class="scrolly__chapter" data-from="0.74" data-to="0.87">
+          <p class="scrolly__kicker">04 · Le quotidien</p>
+          <h2 class="scrolly__heading">Prêt en <em>30 secondes.</em></h2>
+          <p>Un format pratique et gourmand, prêt au micro-ondes quand vous l’êtes.</p>
+        </div>
+
+        <div class="scrolly__chapter scrolly__chapter--end" data-from="0.90" data-to="1.01">
+          <ul class="scrolly__badges">
+            <li>Fabrication française</li>
+            <li>Viandes françaises</li>
+            <li>Prêt en 30 secondes</li>
+          </ul>
+          <h2 class="scrolly__heading">Faits chaque jour.<br><em>Sans compromis.</em></h2>
+          <div class="scrolly__ctas">
+            <a href="#recettes" class="scrolly__btn">Découvrir nos recettes</a>
+            <a href="#trouver" class="scrolly__btn scrolly__btn--ghost">Trouver nos produits</a>
+          </div>
+        </div>
+
+        <div class="scrolly__progress" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
+    <section class="badges">
+      <span class="badges__item">FABRICATION FRANÇAISE</span>
+      <span class="badges__item">PRÊT EN 30 SECONDES</span>
+      <span class="badges__item">VIANDES FRANÇAISES</span>
+    </section>
+
+    <section class="origine origine--modern" id="origine" aria-labelledby="origine-title">
+      <div class="origine-modern__inner">
+        <header class="origine-modern__header">
+          <p class="origine-modern__eyebrow"><span aria-hidden="true"></span> L’origine de Monsieur Bao</p>
+          <div class="origine-modern__headline">
+            <h2 id="origine-title">Tout est parti<br><em>d’une cuisine.</em></h2>
+            <p>Avant les rayons, il y avait les tables, les paniers vapeur et des équipes passionnées par le geste juste.</p>
+          </div>
+        </header>
+
+        <div class="origine-bento">
+          <article class="origine-card origine-card--restaurant">
+            <img src="images/origine-restaurant.png" alt="Une des adresses de restaurant à l’origine de Monsieur Bao">
+            <div class="origine-card__overlay">
+              <span class="origine-card__kicker">Le point de départ</span>
+              <h3>Le bao comme<br>au restaurant.</h3>
+            </div>
+            <div class="origine-card__stat"><strong>5</strong><span>restaurants<br>spécialisés</span></div>
+          </article>
+
+          <div class="origine-bento__side">
+            <article class="origine-card origine-card--story">
+              <span class="origine-card__kicker">Un savoir-faire maison</span>
+              <h3>Du geste du chef<br>à votre quotidien.</h3>
+              <p>Arthur a ouvert cinq restaurants dédiés aux dim sum et aux baos. Des adresses reconnues, notamment par Le Guide du Fooding, où les recettes et la cuisson vapeur ont été travaillées chaque jour.</p>
+              <p>Avec Clément et Cyril, l’idée devient Monsieur Bao : garder cette même exigence et rendre ces baos accessibles à la maison.</p>
+              <div class="origine-card__signature"><span>Arthur</span><i aria-hidden="true">+</i><span>Clément</span><i aria-hidden="true">+</i><span>Cyril</span></div>
+            </article>
+
+            <div class="origine-bento__photos">
+              <figure class="origine-card origine-card--photo">
+                <img src="images/origine-chefs.png" alt="Chefs préparant des dim sum en cuisine">
+                <figcaption>Le geste</figcaption>
+              </figure>
+              <figure class="origine-card origine-card--photo">
+                <img src="images/origine-table.png" alt="Une table généreuse de dim sum et de baos">
+                <figcaption>Le partage</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="origine-modern__journey" aria-label="Du restaurant à votre assiette">
+          <article><span>01</span><div><h3>Un savoir faire unique</h3><p>Des recettes testées en service, pensées pour être généreuses dès la première bouchée.</p></div></article>
+          <article><span>02</span><div><h3>On maîtrise la vapeur</h3><p>Le même geste précis, une fabrication française et une brioche qui reste moelleuse.</p></div></article>
+          <article><span>03</span><div><h3>Vous dégustez chez vous</h3><p>Des baos frais et surgelés prêts à rejoindre votre table en quelques minutes.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="recettes recettes--catalogue" id="recettes">
+      <div class="recettes__intro">
+        <div>
+          <p class="recettes__eyebrow">Le menu Monsieur Bao</p>
+          <h2 class="recettes__heading">Nos recettes</h2>
+        </div>
+        <p class="recettes__intro-copy">Des baos généreux, imaginés en restaurant et préparés avec des ingrédients qui ont du goût. À chacun son préféré.</p>
+      </div>
+
+      <div class="recettes__collection recettes__collection--fresh">
+        <div class="recettes__collection-head">
+          <div>
+            <span class="recettes__collection-index">01</span>
+            <h3 class="recettes__collection-title">Au rayon frais</h3>
+            <p class="recettes__collection-description">La nouvelle collection à retrouver dans vos magasins : trois recettes, une brioche ultra-moelleuse et 6 baos par sachet.</p>
+          </div>
+          <span class="recettes__collection-note">3 recettes <i aria-hidden="true">•</i> 6 baos</span>
+        </div>
+        <div class="recettes__fresh-grid">
+          <article class="recipe-card recipe-card--chicken">
+            <div class="recipe-card__media">
+              <span class="recipe-card__sticker">Le best-seller</span>
+              <img src="images/pack-frais-poulet.jpg" alt="Sachet de baos frais — Effiloché de poulet">
+            </div>
+            <div class="recipe-card__body">
+              <div class="recipe-card__meta"><span>Baos frais</span><span>6 × 35 g</span></div>
+              <h4>Effiloché<br>de poulet</h4>
+              <p>Champignons de Paris <i aria-hidden="true">•</i> sauce soja</p>
+            </div>
+          </article>
+          <article class="recipe-card recipe-card--pork">
+            <div class="recipe-card__media">
+              <span class="recipe-card__sticker">Nouveau</span>
+              <img src="images/pack-frais-porc.jpg" alt="Sachet de baos frais — Effiloché de porc">
+            </div>
+            <div class="recipe-card__body">
+              <div class="recipe-card__meta"><span>Baos frais</span><span>6 × 35 g</span></div>
+              <h4>Effiloché<br>de porc</h4>
+              <p>Gingembre <i aria-hidden="true">•</i> sauce soja <i aria-hidden="true">•</i> piment</p>
+            </div>
+          </article>
+          <article class="recipe-card recipe-card--veggie">
+            <div class="recipe-card__media">
+              <span class="recipe-card__sticker">100% végétal</span>
+              <img src="images/pack-frais-vegetarien.jpg" alt="Sachet de baos frais — Végétarien">
+            </div>
+            <div class="recipe-card__body">
+              <div class="recipe-card__meta"><span>Baos frais</span><span>6 × 35 g</span></div>
+              <h4>Végétarien</h4>
+              <p>Aubergines <i aria-hidden="true">•</i> lardons végétaux La Vie</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="recettes__collection recettes__collection--frozen">
+        <div class="recettes__collection-head">
+          <div>
+            <span class="recettes__collection-index">02</span>
+            <h3 class="recettes__collection-title">Au rayon surgelé</h3>
+            <p class="recettes__collection-description">Les recettes iconiques de Monsieur Bao, à garder toujours sous la main.</p>
+          </div>
+          <span class="recettes__collection-note">Salé <i aria-hidden="true">+</i> sucré</span>
+        </div>
+        <div class="recettes__frozen-grid">
+          <article class="mini-recipe mini-recipe--orange">
+            <div class="mini-recipe__media"><img src="images/pack-poulet.png" alt="Bao surgelé effiloché de poulet"></div>
+            <div><h4>Effiloché de poulet</h4><p>Champignons, sauce soja</p><span class="mini-recipe__format">4 × 55 g</span></div>
+          </article>
+          <article class="mini-recipe mini-recipe--green">
+            <div class="mini-recipe__media"><img src="images/pack-legumes.png" alt="Bao surgelé légumes"></div>
+            <div><h4>Légumes</h4><p>Choux, carotte, curry rouge</p><span class="mini-recipe__format">4 × 55 g</span></div>
+          </article>
+          <article class="mini-recipe mini-recipe--red">
+            <div class="mini-recipe__media"><img src="images/pack-porc.png" alt="Bao surgelé effiloché de porc"></div>
+            <div><h4>Effiloché de porc</h4><p>Gingembre, soja, piment</p><span class="mini-recipe__format">4 × 55 g</span></div>
+          </article>
+          <article class="mini-recipe mini-recipe--pink">
+            <div class="mini-recipe__media"><img src="images/pack-vegetarien.png" alt="Bao surgelé végétarien"></div>
+            <div><h4>Végétarien</h4><p>Aubergine, lardons végétaux</p><span class="mini-recipe__format">4 × 55 g</span></div>
+          </article>
+          <article class="mini-recipe mini-recipe--peanut">
+            <div class="mini-recipe__media"><img src="images/pack-cacahuete.png" alt="Bao sucré au beurre de cacahuète"></div>
+            <div><h4>Beurre de cacahuète</h4><p>Aux éclats de cacahuètes</p><span class="mini-recipe__format">6 × 35 g</span></div>
+          </article>
+          <article class="mini-recipe mini-recipe--hazelnut">
+            <div class="mini-recipe__media"><img src="images/pack-noisettes.png" alt="Bao sucré pâte à tartiner noisettes"></div>
+            <div><h4>Pâte à tartiner noisettes</h4><p>Aux éclats de noisettes</p><span class="mini-recipe__format">6 × 35 g</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="engagements engagements--modern" id="engagements" aria-labelledby="engagements-title">
+      <div class="engagements-modern__inner">
+        <header class="engagements-modern__header">
+          <p class="engagements-modern__eyebrow"><span aria-hidden="true"></span> Notre façon de faire</p>
+          <div class="engagements-modern__headline">
+            <h2 id="engagements-title">Des engagements<br><em>qui se goûtent.</em></h2>
+            <p>Du choix des ingrédients à la cuisson vapeur, chaque détail compte pour faire un bao simple, généreux et vraiment bon.</p>
+          </div>
+        </header>
+
+        <div class="engagements-bento">
+          <article class="engagement-card engagement-card--steam">
+            <div class="engagement-card__copy">
+              <span class="engagement-card__kicker">01 · La texture</span>
+              <h3>Une brioche<br>comme un nuage.</h3>
+              <p>Notre pâte est préparée avec attention puis cuite à la vapeur pour rester légère, douce et ultra-moelleuse.</p>
+            </div>
+            <figure class="engagement-card__photo">
+              <img src="images/carte-pret-a-deguster.png" alt="Baos moelleux prêts à être dégustés">
+            </figure>
+            <span class="engagement-card__stamp" aria-hidden="true">CUIT À LA<br>VAPEUR</span>
+          </article>
+
+          <div class="engagements-bento__side">
+            <article class="engagement-card engagement-card--france">
+              <div class="engagement-card__topline">
+                <span class="engagement-card__kicker">02 · L’origine</span>
+                <span class="engagement-card__flag" aria-label="Drapeau français"><i></i><i></i><i></i></span>
+              </div>
+              <h3>Fabriqué<br>en France.</h3>
+              <p>Nos baos sont fabriqués en France, avec des viandes françaises pour les recettes poulet et porc.</p>
+              <strong class="engagement-card__stat">100% <small>savoir-faire français</small></strong>
+            </article>
+
+            <article class="engagement-card engagement-card--speed">
+              <span class="engagement-card__kicker">03 · Le quotidien</span>
+              <div class="engagement-card__time" aria-label="Prêt en 30 secondes"><strong>30</strong><span>sec.</span></div>
+              <div>
+                <h3>Prêt quand<br>vous l’êtes.</h3>
+                <p>Un format pratique et gourmand, prêt au micro-ondes en quelques secondes.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="engagements-modern__footer" aria-label="Les promesses Monsieur Bao">
+          <span>Recettes travaillées</span><i aria-hidden="true">✦</i>
+          <span>Farces généreuses</span><i aria-hidden="true">✦</i>
+          <span>Sans compromis sur le goût</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-videos" id="temoignages" aria-labelledby="videos-title">
+      <div class="home-videos__inner">
+        <header class="home-section-head">
+          <p class="home-eyebrow"><span aria-hidden="true"></span> En vidéo</p>
+          <div class="home-section-head__row">
+            <h2 id="videos-title">Ce qu’ils<br><em>en pensent.</em></h2>
+            <div class="home-section-head__aside">
+              <p>Dégustations, coulisses, micro-trottoirs : Monsieur Bao raconté par celles et ceux qui le goûtent.</p>
+              <a href="https://www.tiktok.com/@monsieurbaofr" target="_blank" rel="noopener noreferrer" class="home-btn home-btn--dark">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="16" height="16"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                Suivre sur TikTok
+              </a>
+            </div>
+          </div>
+        </header>
+
+        <div class="video-rail" data-rail>
+          <div class="video-rail__controls">
+            <span class="video-rail__count">25 vidéos</span>
+            <div>
+              <button type="button" class="video-rail__btn" data-rail-prev aria-label="Vidéos précédentes">←</button>
+              <button type="button" class="video-rail__btn" data-rail-next aria-label="Vidéos suivantes">→</button>
+            </div>
+          </div>
+          <ul class="video-rail__track" data-rail-track tabindex="0" aria-label="Galerie de vidéos">
+          <li class="video-rail__item">
+            <video class="video-rail__player temoignages-video__player" controls playsinline preload="none" poster="videos/posters/rayon-frais.jpg" aria-label="Vidéo Monsieur Bao : Le rayon frais">
+              <source src="videos/rayon-frais.mp4" type="video/mp4">
+            </video>
+            <span class="video-rail__label">Le rayon frais</span>
+          </li>
+          <li class="video-rail__item">
+            <video class="video-rail__player temoignages-video__player" controls playsinline preload="none" poster="videos/posters/l-histoire.jpg" aria-label="Vidéo Monsieur Bao : L’histoire">
+              <source src="videos/l-histoire.mp4" type="video/mp4">
+            </video>
+            <span class="video-rail__label">L’histoire</span>
+          </li>
+          <li class="video-rail__item">
+            <video class="video-rail__player temoignages-video__player" controls playsinline preload="none" poster="videos/posters/jt-tv.jpg" aria-label="Vidéo Monsieur Bao : Le JT">
+              <source src="videos/jt-tv.mp4" type="video/mp4">
+            </video>
+            <span class="video-rail__label">Le JT</span>
+          </li>
+          <li class="video-rail__item">
+            <video class="video-rail__player temoignages-video__player" controls playsinline preload="none" poster="videos/posters/micro-trottoir-2.jpg" aria-label="Vidéo Monsieur Bao : Micro-trottoir">
+              <source src="videos/micro-trottoir-2.mp4" type="video/mp4">
+            </video>
+            <span class="video-rail__label">Micro-trottoir</span>
+          </li>
+          <li class="video-rail__item">
+            <video class="video-rail__player temoignages-video__player" controls playsinline preload="none" poster="videos/posters/veggie-la-vie.jpg" aria-label="Vidéo Monsieur Bao : Veggie × La Vie">
+              <source src="videos/veggie-la-vie.mp4" type="video/mp4">
+            </video>
+            <span class="video-rail__label">Veggie × La Vie</span>
+          </li>
+          <li class="video-rail__item">
+            <video class="video-rail__player temoignages-video__player" controls playsinline preload="none" poster="videos/posters/magicien.jpg" aria-label="Vidéo Monsieur Bao : Le magicien">
+              <source src="videos/magicien.mp4" type="video/mp4">
+            </video>
+            <span class="video-rail__label">Le magicien</span>
+          </li>
+          <li class="video-rail__item">
+            <video class="video-rail__player temoignages-video__player" controls playsinline preload="none" poster="videos/posters/asmr.jpg" aria-label="Vidéo Monsieur Bao : ASMR">
+              <source src="videos/asmr.mp4" type="video/mp4">
+            </video>
+            <span class="video-rail__label">ASMR</span>
+          </li>
+          <li class="video-rail__item">
+            <video class="video-rail__player temoignages-video__player" controls playsinline preload="none" poster="videos/posters/faux-guide-ultime.jpg" aria-label="Vidéo Monsieur Bao : Le faux guide ultime">
+              <source src="videos/faux-guide-ultime.mp4" type="video/mp4">
+            </video>
+            <span class="video-rail__label">Le faux guide ultime</span>
+          </li>
+          <li class="video-rail__item">
+            <video class="video-rail__player temoignages-video__player" controls playsinline preload="none" poster="videos/posters/storytelling.jpg" aria-label="Vidéo Monsieur Bao : Storytelling">
+              <source src="videos/storytelling.mp4" type="video/mp4">
+            </video>
+            <span class="video-rail__label">Storytelling</span>
+          </li>
+          <li class="video-rail__item">
+            <video class="video-rail__player temoignages-video__player" controls playsinline preload="none" poster="videos/posters/reportage-3.jpg" aria-label="Vidéo Monsieur Bao : Reportage">
+              <source src="videos/reportage-3.mp4" type="video/mp4">
+            </video>
+            <span class="video-rail__label">Reportage</span>
+          </li>
+          <li class="video-rail__item">
+            <video class="video-rail__player temoignages-video__player" controls playsinline preload="none" poster="videos/posters/commande.jpg" aria-label="Vidéo Monsieur Bao : La commande">
+              <source src="videos/commande.mp4" type="video/mp4">
+            </video>
+            <span class="video-rail__label">La commande</span>
+          </li>
+          <li class="video-rail__item">
+            <video class="video-rail__player temoignages-video__player" controls playsinline preload="none" poster="videos/posters/trois-methodes.jpg" aria-label="Vidéo Monsieur Bao : Trois méthodes">
+              <source src="videos/trois-methodes.mp4" type="video/mp4">
+            </video>
+            <span class="video-rail__label">Trois méthodes</span>
+          </li>
+          <li class="video-rail__item">
+            <video class="video-rail__player temoignages-video__player" controls playsinline preload="none" poster="videos/posters/fais-toi-meme.jpg" aria-label="Vidéo Monsieur Bao : Fais-le toi-même">
+              <source src="videos/fais-toi-meme.mp4" type="video/mp4">
+            </video>
+            <span class="video-rail__label">Fais-le toi-même</span>
+          </li>
+          <li class="video-rail__item">
+            <video class="video-rail__player temoignages-video__player" controls playsinline preload="none" poster="videos/posters/microtrottoir.jpg" aria-label="Vidéo Monsieur Bao : Micro-trottoir">
+              <source src="videos/microtrottoir.mp4" type="video/mp4">
+            </video>
+            <span class="video-rail__label">Micro-trottoir</span>
+          </li>
+          <li class="video-rail__item">
+            <video class="video-rail__player temoignages-video__player" controls playsinline preload="none" poster="videos/posters/lorenzo-video-2.jpg" aria-label="Vidéo Monsieur Bao : Dégustation">
+              <source src="videos/lorenzo-video-2.mp4" type="video/mp4">
+            </video>
+            <span class="video-rail__label">Dégustation</span>
+          </li>
+          <li class="video-rail__item">
+            <video class="video-rail__player temoignages-video__player" controls playsinline preload="none" poster="videos/posters/lorenzo-video-3.jpg" aria-label="Vidéo Monsieur Bao : Dégustation">
+              <source src="videos/lorenzo-video-3.mp4" type="video/mp4">
+            </video>
+            <span class="video-rail__label">Dégustation</span>
+          </li>
+          <li class="video-rail__item">
+            <video class="video-rail__player temoignages-video__player" controls playsinline preload="none" poster="videos/posters/lorenzo-voix-off-3.jpg" aria-label="Vidéo Monsieur Bao : En voix off">
+              <source src="videos/lorenzo-voix-off-3.mp4" type="video/mp4">
+            </video>
+            <span class="video-rail__label">En voix off</span>
+          </li>
+          <li class="video-rail__item">
+            <video class="video-rail__player temoignages-video__player" controls playsinline preload="none" poster="videos/posters/lorenzo-1.jpg" aria-label="Vidéo Monsieur Bao : Trend">
+              <source src="videos/lorenzo-1.mp4" type="video/mp4">
+            </video>
+            <span class="video-rail__label">Trend</span>
+          </li>
+          <li class="video-rail__item">
+            <video class="video-rail__player temoignages-video__player" controls playsinline preload="none" poster="videos/posters/lorenzo-trend-2.jpg" aria-label="Vidéo Monsieur Bao : Trend">
+              <source src="videos/lorenzo-trend-2.mp4" type="video/mp4">
+            </video>
+            <span class="video-rail__label">Trend</span>
+          </li>
+          <li class="video-rail__item">
+            <video class="video-rail__player temoignages-video__player" controls playsinline preload="none" poster="videos/posters/lorenzo-trend-3.jpg" aria-label="Vidéo Monsieur Bao : Trend">
+              <source src="videos/lorenzo-trend-3.mp4" type="video/mp4">
+            </video>
+            <span class="video-rail__label">Trend</span>
+          </li>
+          <li class="video-rail__item">
+            <video class="video-rail__player temoignages-video__player" controls playsinline preload="none" poster="videos/posters/lorenzo-trend-4.jpg" aria-label="Vidéo Monsieur Bao : Trend">
+              <source src="videos/lorenzo-trend-4.mp4" type="video/mp4">
+            </video>
+            <span class="video-rail__label">Trend</span>
+          </li>
+          <li class="video-rail__item">
+            <video class="video-rail__player temoignages-video__player" controls playsinline preload="none" poster="videos/posters/temoignage-1.jpg" aria-label="Vidéo Monsieur Bao : Témoignage">
+              <source src="videos/temoignage-1.MP4" type="video/mp4">
+            </video>
+            <span class="video-rail__label">Témoignage</span>
+          </li>
+          <li class="video-rail__item">
+            <video class="video-rail__player temoignages-video__player" controls playsinline preload="none" poster="videos/posters/temoignage-2.jpg" aria-label="Vidéo Monsieur Bao : Témoignage">
+              <source src="videos/temoignage-2.MP4" type="video/mp4">
+            </video>
+            <span class="video-rail__label">Témoignage</span>
+          </li>
+          <li class="video-rail__item">
+            <video class="video-rail__player temoignages-video__player" controls playsinline preload="none" poster="videos/posters/temoignage-4.jpg" aria-label="Vidéo Monsieur Bao : Témoignage">
+              <source src="videos/temoignage-4.MP4" type="video/mp4">
+            </video>
+            <span class="video-rail__label">Témoignage</span>
+          </li>
+          <li class="video-rail__item">
+            <video class="video-rail__player temoignages-video__player" controls playsinline preload="none" poster="videos/posters/temoignage-5.jpg" aria-label="Vidéo Monsieur Bao : Témoignage">
+              <source src="videos/temoignage-5.MP4" type="video/mp4">
+            </video>
+            <span class="video-rail__label">Témoignage</span>
+          </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="trouver" id="trouver">
+      <div class="trouver__inner">
+        <h2 class="trouver__title">TROUVER NOS PRODUITS</h2>
+        <p>Nos baos sont disponibles au rayon surgelé de vos grandes surfaces. Restez connectés pour découvrir les points de vente près de chez vous.</p>
+        <div class="trouver__map">
+          <iframe src="https://www.google.com/maps/d/embed?mid=1q8UlKGvQRr5yCel6TbB0gdEa65exvx4&ehbc=2E312F" width="100%" height="100%" title="Carte des points de vente Monsieur Bao"></iframe>
+        </div>
+        <ul class="trouver__enseignes" aria-label="Enseignes partenaires">
+          <li class="trouver__enseigne">Carrefour</li>
+          <li class="trouver__enseigne">Franprix</li>
+          <li class="trouver__enseigne">Monoprix</li>
+          <li class="trouver__enseigne">Intermarché</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="newsletter" id="contact">
+      <div class="newsletter__inner">
+        <h2 class="newsletter__title">Vous souhaitez plus d'informations ?</h2>
+        <p>Pour l'instant, nous fabriquons minutieusement nos petits baos. Laissez-nous votre email pour recevoir plus d'infos sur nos produits.</p>
+        <form class="newsletter__form" action="https://formspree.io/f/meeljvkr" method="POST" aria-label="Inscription newsletter">
+          <label for="newsletter-email" class="visually-hidden">Email</label>
+          <input type="email" id="newsletter-email" name="email" placeholder="Email" required>
+          <button type="submit">Envoyer</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__top">
+      <div class="footer__block footer__addresses">
+        <h3 class="footer__title">Nous trouver</h3>
+        <div class="footer__address-item">
+          <span class="footer__label">Siège</span>
+          <p>28 rue de la République<br>92190 Meudon</p>
+        </div>
+        <div class="footer__address-item">
+          <span class="footer__label">Atelier</span>
+          <p>65 Avenue Jean Mermoz<br>93120 La Courneuve</p>
+        </div>
+        <div class="footer__contact">
+          <span class="footer__label">Contact</span>
+          <p><a href="mailto:bonjour@monsieurbao.com">bonjour@monsieurbao.com</a></p>
+          <p><a href="tel:+33651801153">06 51 80 11 53</a></p>
+        </div>
+      </div>
+      <div class="footer__block footer__links">
+        <h3 class="footer__title">Navigation</h3>
+        <a href="#recettes">Nos recettes</a>
+        <a href="#origine">À propos</a>
+        <a href="#trouver">Trouver nos produits</a>
+        <a href="revendeur.html">Devenir revendeur</a>
+        <a href="blog.html">Blog</a>
+        <a href="#contact">Nous contacter</a>
+        <a href="faq.html">Faq</a>
+        <a href="avis.html">Votre avis</a>
+      </div>
+      <div class="footer__block footer__social">
+        <h3 class="footer__title">Suivez-nous</h3>
+        <a href="https://www.instagram.com/monsieurbaofr/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a>
+        <a href="https://www.linkedin.com/company/monsieur-bao/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">LinkedIn</a>
+        <a href="https://www.tiktok.com/@monsieurbaofr" target="_blank" rel="noopener noreferrer" aria-label="TikTok">TikTok</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p><a href="#">Mentions légales</a> · <a href="#">Politique de confidentialité</a></p>
+      <p class="footer__copy">© Monsieur Bao</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=4" defer></script>
+  <script src="js/scrolly.js?v=1" defer></script>
+</body>
+</html>
