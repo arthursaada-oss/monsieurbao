@@ -1,10 +1,19 @@
 /* Page test : vidéo pilotée par le défilement (séquence d'images sur canvas) */
 
-.scrolly {
-  background: #efe9df;
-  height: 720vh;
-  position: relative;
+.scrolly-page { background: #1d221d; }
+.scrolly-page main { background: transparent; position: relative; z-index: 1; }
+.scrolly-page .footer { position: relative; z-index: 1; }
+
+/* La vidéo reste fixe derrière toute la page */
+.scrolly-bg {
+  background: #e9e2d6;
+  height: 100vh;
+  inset: 0 0 auto 0;
+  position: fixed;
+  z-index: 0;
 }
+
+.scrolly { height: 260vh; position: relative; }
 
 .scrolly__stage {
   height: 100vh;
@@ -25,16 +34,53 @@
 }
 
 .scrolly__canvas { opacity: 0; transition: opacity 300ms ease; }
-.scrolly.is-ready .scrolly__canvas { opacity: 1; }
+.scrolly-bg.is-ready .scrolly__canvas { opacity: 1; }
 
 .scrolly__shade {
   background:
-    linear-gradient(0deg, rgba(18, 24, 20, 0.74) 0%, rgba(18, 24, 20, 0.38) 30%, rgba(18, 24, 20, 0) 56%),
-    linear-gradient(90deg, rgba(18, 24, 20, 0.38) 0%, rgba(18, 24, 20, 0) 48%);
+    linear-gradient(0deg, rgba(18, 24, 20, 0.6) 0%, rgba(18, 24, 20, 0.25) 30%, rgba(18, 24, 20, 0) 56%),
+    linear-gradient(90deg, rgba(18, 24, 20, 0.3) 0%, rgba(18, 24, 20, 0) 48%);
   inset: 0;
   pointer-events: none;
   position: absolute;
 }
+
+/* Les sections du site deviennent des cartes qui glissent sur la vidéo */
+.scrolly-page main > section:not(.scrolly):not(.scrolly-gap) {
+  border-radius: clamp(1.25rem, 2.5vw, 2rem);
+  box-shadow: 0 2rem 5rem rgba(18, 24, 20, 0.28);
+  margin: 0 auto;
+  overflow: hidden;
+  position: relative;
+  width: min(78rem, calc(100% - 2 * clamp(0.75rem, 4vw, 4rem)));
+}
+
+.scrolly-page main > .trouver { margin-bottom: clamp(0.75rem, 2vw, 1.5rem) !important; }
+.scrolly-page main > .newsletter { margin-bottom: clamp(3rem, 8vw, 6rem) !important; }
+
+/* Les respirations entre les cartes : la vidéo se voit en grand, un texte par étape */
+.scrolly-gap {
+  align-items: center;
+  display: flex;
+  min-height: 115vh;
+  padding: 0 clamp(1.25rem, 5vw, 4.5rem);
+}
+
+.scrolly-gap__card {
+  background: rgba(24, 30, 25, 0.55);
+  backdrop-filter: blur(10px) saturate(1.1);
+  -webkit-backdrop-filter: blur(10px) saturate(1.1);
+  border: 1px solid rgba(255, 248, 238, 0.18);
+  border-radius: 1.5rem;
+  color: #fff8ee;
+  max-width: 32rem;
+  opacity: 0;
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  will-change: opacity, transform;
+}
+
+.scrolly-gap__card p:not(.scrolly__kicker) { font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.55; margin: 0; }
+.scrolly-gap__card .scrolly__heading { text-shadow: none; }
 
 .scrolly__chapter {
   bottom: clamp(3.5rem, 9vh, 6rem);
@@ -172,31 +218,13 @@
 .scrolly__btn:hover { text-decoration: none; transform: translateY(-1px); }
 .scrolly__btn--ghost { background: transparent; border: 1px solid rgba(255, 248, 238, 0.7); color: #fff8ee; }
 
-.scrolly__progress {
-  background: rgba(255, 248, 238, 0.25);
-  bottom: 0;
-  height: 3px;
-  left: 0;
-  position: absolute;
-  right: 0;
-}
-
-.scrolly__progress span {
-  background: var(--home-orange, #e9934d);
-  display: block;
-  height: 100%;
-  transform: scaleX(0);
-  transform-origin: left;
-  width: 100%;
-}
-
 @media (max-width: 700px) {
-  .scrolly { background: #1d221d; height: 620vh; }
-  .scrolly__shade {
-    background: linear-gradient(0deg, rgba(18, 24, 20, 0.35) 0%, rgba(18, 24, 20, 0) 45%);
-  }
+  .scrolly { height: 230vh; }
+  .scrolly__shade { background: linear-gradient(0deg, rgba(18, 24, 20, 0.35) 0%, rgba(18, 24, 20, 0) 45%); }
   .scrolly__chapter { bottom: calc(env(safe-area-inset-bottom, 0px) + 5.5rem); }
   .scrolly__chapter p { font-size: 1rem; }
+  .scrolly-gap { align-items: flex-end; min-height: 100vh; padding-bottom: 12vh; }
+  .scrolly-gap__card { background: rgba(24, 30, 25, 0.7); }
   .scrolly__badges { display: none; }
   .scrolly__btn { font-size: 0.72rem; padding: 0.8rem 1rem; }
 }

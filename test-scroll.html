@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="css/videos.css">
   <link rel="preload" as="image" href="scroll-frames/desktop/001.webp" media="(min-aspect-ratio: 1/1)">
   <link rel="preload" as="image" href="scroll-frames/mobile/001.webp" media="(max-aspect-ratio: 1/1)">
-  <link rel="stylesheet" href="css/scrolly.css?v=1">
+  <link rel="stylesheet" href="css/scrolly.css?v=2">
 </head>
 <body class="home-page scrolly-page">
   <header class="header" id="header">
@@ -41,63 +41,33 @@
   </header>
 
   <main>
-    <section class="scrolly" id="accueil" data-scrolly data-frames="257" aria-label="Monsieur Bao, du pétrissage à la vapeur">
-      <div class="scrolly__stage">
-        <img class="scrolly__fallback" src="scroll-frames/desktop/001.webp" alt="" aria-hidden="true">
-        <canvas class="scrolly__canvas" aria-hidden="true"></canvas>
-        <div class="scrolly__shade" aria-hidden="true"></div>
+    <div class="scrolly-bg" aria-hidden="true">
+      <img class="scrolly__fallback" src="scroll-frames/desktop/001.webp" alt="">
+      <canvas class="scrolly__canvas"></canvas>
+      <div class="scrolly__shade"></div>
+    </div>
 
-        <div class="scrolly__chapter scrolly__chapter--hero" data-from="0" data-to="0.12">
+    <section class="scrolly" id="accueil" data-frame="64" data-anchor="end" aria-label="Monsieur Bao, du pétrissage à la vapeur">
+      <div class="scrolly__stage">
+        <div class="scrolly__chapter scrolly__chapter--hero" data-from="0" data-to="0.42">
           <p class="scrolly__eyebrow">Créateurs français de baos</p>
           <h1 class="scrolly__title">Les vrais <span class="scrolly__caps">BAO.</span><br><em>Faits chaque jour.</em><br><em>Sans compromis.</em></h1>
           <p class="scrolly__hint" aria-hidden="true"><span></span> Faites défiler</p>
         </div>
-
-        <div class="scrolly__chapter" data-from="0.15" data-to="0.29">
+        <div class="scrolly__chapter" data-from="0.55" data-to="1.2">
           <p class="scrolly__kicker">01 · La pâte</p>
           <h2 class="scrolly__heading">Une brioche <em>moelleuse.</em></h2>
-          <p>Notre pâte est préparée chaque jour et cuite à la vapeur pour une texture douce et nuageuse.</p>
+          <p>Notre pâte est préparée chaque jour, abaissée au rouleau puis garnie à la main.</p>
         </div>
-
-        <div class="scrolly__chapter" data-from="0.32" data-to="0.50">
-          <p class="scrolly__kicker">02 · Le geste</p>
-          <h2 class="scrolly__heading">Du geste du chef<br><em>à votre quotidien.</em></h2>
-          <p>Des recettes testées en service dans nos cinq restaurants de dim sum et de baos, pensées pour être généreuses dès la première bouchée.</p>
-        </div>
-
-        <div class="scrolly__chapter" data-from="0.54" data-to="0.71">
-          <p class="scrolly__kicker">03 · La vapeur</p>
-          <h2 class="scrolly__heading">Cuite à la <em>vapeur.</em></h2>
-          <p>La vapeur fait gonfler le bao et préserve les saveurs, sans ajout de matière grasse.</p>
-        </div>
-
-        <div class="scrolly__chapter" data-from="0.74" data-to="0.87">
-          <p class="scrolly__kicker">04 · Le quotidien</p>
-          <h2 class="scrolly__heading">Prêt en <em>30 secondes.</em></h2>
-          <p>Un format pratique et gourmand, prêt au micro-ondes quand vous l’êtes.</p>
-        </div>
-
-        <div class="scrolly__chapter scrolly__chapter--end" data-from="0.90" data-to="1.01">
-          <ul class="scrolly__badges">
-            <li>Fabrication française</li>
-            <li>Viandes françaises</li>
-            <li>Prêt en 30 secondes</li>
-          </ul>
-          <h2 class="scrolly__heading">Faits chaque jour.<br><em>Sans compromis.</em></h2>
-          <div class="scrolly__ctas">
-            <a href="#recettes" class="scrolly__btn">Découvrir nos recettes</a>
-            <a href="#trouver" class="scrolly__btn scrolly__btn--ghost">Trouver nos produits</a>
-          </div>
-        </div>
-
-        <div class="scrolly__progress" aria-hidden="true"><span></span></div>
       </div>
     </section>
 
-    <section class="badges">
-      <span class="badges__item">FABRICATION FRANÇAISE</span>
-      <span class="badges__item">PRÊT EN 30 SECONDES</span>
-      <span class="badges__item">VIANDES FRANÇAISES</span>
+    <section class="scrolly-gap" data-frame="120">
+      <div class="scrolly-gap__card">
+        <p class="scrolly__kicker">02 · Le geste</p>
+        <h2 class="scrolly__heading">Du geste du chef<br><em>à votre quotidien.</em></h2>
+        <p>Chaque bao est plissé à la main, comme dans nos cinq restaurants de dim sum et de baos.</p>
+      </div>
     </section>
 
     <section class="origine origine--modern" id="origine" aria-labelledby="origine-title">
@@ -147,6 +117,14 @@
           <article><span>02</span><div><h3>On maîtrise la vapeur</h3><p>Le même geste précis, une fabrication française et une brioche qui reste moelleuse.</p></div></article>
           <article><span>03</span><div><h3>Vous dégustez chez vous</h3><p>Des baos frais et surgelés prêts à rejoindre votre table en quelques minutes.</p></div></article>
         </div>
+      </div>
+    </section>
+
+    <section class="scrolly-gap" data-frame="185">
+      <div class="scrolly-gap__card">
+        <p class="scrolly__kicker">03 · La farce</p>
+        <h2 class="scrolly__heading">Une farce<br><em>généreuse.</em></h2>
+        <p>Poulet, porc ou végétarien : des recettes testées en service, pensées pour être généreuses dès la première bouchée.</p>
       </div>
     </section>
 
@@ -243,6 +221,14 @@
       </div>
     </section>
 
+    <section class="scrolly-gap" data-frame="245">
+      <div class="scrolly-gap__card">
+        <p class="scrolly__kicker">04 · La vapeur</p>
+        <h2 class="scrolly__heading">Cuite à la <em>vapeur.</em></h2>
+        <p>La vapeur fait gonfler le bao et préserve les saveurs, sans ajout de matière grasse.</p>
+      </div>
+    </section>
+
     <section class="engagements engagements--modern" id="engagements" aria-labelledby="engagements-title">
       <div class="engagements-modern__inner">
         <header class="engagements-modern__header">
@@ -293,6 +279,14 @@
           <span>Farces généreuses</span><i aria-hidden="true">✦</i>
           <span>Sans compromis sur le goût</span>
         </div>
+      </div>
+    </section>
+
+    <section class="scrolly-gap" data-frame="310">
+      <div class="scrolly-gap__card">
+        <p class="scrolly__kicker">05 · Le quotidien</p>
+        <h2 class="scrolly__heading">Prêt en <em>30 secondes.</em></h2>
+        <p>Un format pratique et gourmand, prêt au micro-ondes quand vous l’êtes.</p>
       </div>
     </section>
 
@@ -476,6 +470,21 @@
       </div>
     </section>
 
+    <section class="scrolly-gap scrolly-gap--end" data-frame="383">
+      <div class="scrolly-gap__card">
+        <ul class="scrolly__badges">
+          <li>Fabrication française</li>
+          <li>Viandes françaises</li>
+          <li>Prêt en 30 secondes</li>
+        </ul>
+        <h2 class="scrolly__heading">Faits chaque jour.<br><em>Sans compromis.</em></h2>
+        <div class="scrolly__ctas">
+          <a href="#recettes" class="scrolly__btn">Revoir nos recettes</a>
+          <a href="#trouver" class="scrolly__btn scrolly__btn--ghost">Trouver nos produits</a>
+        </div>
+      </div>
+    </section>
+
     <section class="trouver" id="trouver">
       <div class="trouver__inner">
         <h2 class="trouver__title">TROUVER NOS PRODUITS</h2>
@@ -548,6 +557,6 @@
   </footer>
 
   <script src="js/main.js?v=4" defer></script>
-  <script src="js/scrolly.js?v=1" defer></script>
+  <script src="js/scrolly.js?v=2" defer></script>
 </body>
 </html>

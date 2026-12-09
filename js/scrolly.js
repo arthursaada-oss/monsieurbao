@@ -4,25 +4,26 @@
 (function () {
   'use strict';
 
-  var section = document.querySelector('[data-scrolly]');
-  if (!section) return;
+  var bg = document.querySelector('.scrolly-bg');
+  var section = document.querySelector('.scrolly');
+  if (!bg || !section) return;
 
   var stage = section.querySelector('.scrolly__stage');
-  var canvas = section.querySelector('.scrolly__canvas');
-  var fallback = section.querySelector('.scrolly__fallback');
-  var bar = section.querySelector('.scrolly__progress span');
+  var canvas = bg.querySelector('.scrolly__canvas');
+  var fallback = bg.querySelector('.scrolly__fallback');
   var ctx = canvas.getContext('2d');
+  var gaps = Array.prototype.slice.call(document.querySelectorAll('.scrolly-gap__card'));
   var chapters = Array.prototype.slice.call(section.querySelectorAll('.scrolly__chapter')).map(function (el) {
     return { el: el, from: parseFloat(el.getAttribute('data-from')), to: parseFloat(el.getAttribute('data-to')) };
   });
 
-  var COUNT = parseInt(section.getAttribute('data-frames'), 10) || 1;
+  var COUNT = 384;
   // Écrans en portrait : images recadrées en carré autour du sujet (plus légères).
   var portrait = window.matchMedia('(max-aspect-ratio: 1/1)').matches;
   var folder = portrait ? 'mobile' : 'desktop';
   var BASE = '#1d221d';
   // Le sujet n'est pas toujours centré : point focal horizontal (0 à 1, repère carré) par image.
-  var FOCAL = [[0, 0.5], [20, 0.6], [60, 0.63], [90, 0.55], [110, 0.5], [140, 0.4], [180, 0.47], [220, 0.5], [256, 0.52]];
+  var FOCAL = [[0, 0.5], [320, 0.5], [383, 0.6]];
 
   function src(i) {
     var n = String(i + 1);
@@ -57,7 +58,7 @@
       loaded[i] = true;
       images[i] = img;
       active--;
-      if (i === 0) { section.classList.add('is-ready'); needsDraw = true; }
+      if (i === 0) { bg.classList.add('is-ready'); needsDraw = true; }
       if (Math.abs(i - Math.round(current)) < 3) needsDraw = true;
       pump();
     };
@@ -88,8 +89,9 @@
   var width = 0, height = 0;
   function resize() {
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    width = stage.clientWidth;
-    height = stage.clientHeight;
+    width = bg.clientWidth;
+    height = bg.clientHeight;
+    computeMarkers();
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -105,7 +107,7 @@
     var iw = img.naturalWidth, ih = img.naturalHeight;
     // Repère carré (1080 px de haut au centre de la vidéo 1920) → repère de l'image dessinée.
     var f = focalAt(k);
-    var fx = portrait ? f : (420 + f * 1080) / 1920;
+    var fx = portrait ? f : (240 + f * 1080) / 1920;
     var scale, dw, dh, x, y;
     if (portrait) {
       // Sur téléphone, l'image n'occupe que le haut de l'écran (moins zoomée, plus nette) ;
@@ -140,7 +142,35 @@
     drawn = k;
   }
 
-  function progress() {
+  // Repères : à telle position de défilement, la vidéo doit être à telle image.
+  // L'intro se termine sur la fin de la 1re vidéo, puis chaque texte entre deux
+  // sections est centré sur un moment précis ; entre deux repères on interpole.
+  var markers = [];
+  function absTop(el) { return el.getBoundingClientRect().top + window.scrollY; }
+  function computeMarkers() {
+    var vh = window.innerHeight;
+    markers = [[0, 0]];
+    document.querySelectorAll('[data-frame]').forEach(function (el) {
+      var top = absTop(el);
+      var y = el.getAttribute('data-anchor') === 'end'
+        ? top + el.offsetHeight - vh
+        : top + el.offsetHeight / 2 - vh / 2;
+      markers.push([Math.max(0, y), parseFloat(el.getAttribute('data-frame'))]);
+    });
+    markers.sort(function (a, b) { return a[0] - b[0]; });
+  }
+  function frameAt(y) {
+    if (y <= markers[0][0]) return markers[0][1];
+    for (var k = 1; k < markers.length; k++) {
+      if (y <= markers[k][0]) {
+        var a = markers[k - 1], b = markers[k];
+        return a[1] + (b[1] - a[1]) * ((y - a[0]) / ((b[0] - a[0]) || 1));
+      }
+    }
+    return markers[markers.length - 1][1];
+  }
+
+  function introProgress() {
     var rect = section.getBoundingClientRect();
     var total = section.offsetHeight - stage.offsetHeight;
     if (total <= 0) return 0;
@@ -150,7 +180,7 @@
   function ease(t) { return t * t * (3 - 2 * t); }
 
   function updateText(p) {
-    var FADE = 0.03;
+    var FADE = 0.08;
     chapters.forEach(function (c) {
       var o;
       if (p < c.from - FADE || p > c.to + FADE) o = 0;
@@ -163,16 +193,23 @@
       c.el.style.transform = 'translate3d(0,' + shift.toFixed(2) + 'rem,0)';
       c.el.classList.toggle('is-active', o > 0.6);
     });
-    if (bar) bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    var vh = window.innerHeight;
+    gaps.forEach(function (g) {
+      var r = g.getBoundingClientRect();
+      var d = Math.abs(r.top + r.height / 2 - vh / 2) / (vh * 0.5);
+      var o = ease(Math.min(1, Math.max(0, 1.25 - d)));
+      g.style.opacity = o.toFixed(3);
+      g.style.transform = 'translate3d(0,' + ((1 - o) * 1.5).toFixed(2) + 'rem,0) scale(' + (0.97 + 0.03 * o).toFixed(4) + ')';
+    });
   }
 
   var current = 0;
   var target = 0;
   var needsDraw = true;
-  var lastP = -1;
+  var lastY = -1;
   function tick() {
-    var p = progress();
-    target = p * (COUNT - 1);
+    var y = window.scrollY;
+    target = Math.min(COUNT - 1, Math.max(0, frameAt(y)));
     // Lissage : l'image rattrape la position de défilement en douceur.
     var diff = target - current;
     current = Math.abs(diff) < 0.05 ? target : current + diff * 0.22;
@@ -181,14 +218,17 @@
       needsDraw = false;
       draw(frame);
     }
-    if (p !== lastP) { updateText(p); lastP = p; }
+    if (y !== lastY) { updateText(introProgress()); lastY = y; }
     requestAnimationFrame(tick);
   }
 
   window.addEventListener('resize', resize);
   resize();
-  current = target = progress() * (COUNT - 1);
-  updateText(progress());
+  window.addEventListener('load', function () { computeMarkers(); lastY = -1; });
+  // Les images et la carte font bouger la mise en page : on recalcule les repères.
+  if (window.ResizeObserver) new ResizeObserver(function () { computeMarkers(); }).observe(document.body);
+  current = target = frameAt(window.scrollY);
+  updateText(introProgress());
   pump();
   requestAnimationFrame(tick);
 })();
