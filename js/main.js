@@ -158,6 +158,7 @@
   if (burger && nav) {
     burger.addEventListener('click', function () {
       var open = nav.classList.toggle('is-open');
+      document.documentElement.classList.toggle('menu-open', open);
       burger.setAttribute('aria-expanded', open);
       burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
     });
@@ -165,6 +166,7 @@
     nav.querySelectorAll('a').forEach(function (link) {
       link.addEventListener('click', function () {
         nav.classList.remove('is-open');
+        document.documentElement.classList.remove('menu-open');
         burger.setAttribute('aria-expanded', 'false');
         burger.setAttribute('aria-label', 'Ouvrir le menu');
       });

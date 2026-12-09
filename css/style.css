@@ -1549,24 +1549,48 @@ textarea:focus-visible {
 }
 
 @media (max-width: 768px) {
+  /* Menu mobile : panneau plein écran. Le header garde un backdrop-filter qui
+     ferait de lui le bloc conteneur du nav fixe : on le coupe quand le menu est ouvert. */
+  html.menu-open { overflow: hidden; }
+  html.menu-open .header,
+  html.menu-open .header.scrolled {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .header__logo,
+  .header__burger { position: relative; z-index: 2; }
   .header__nav {
     position: fixed;
-    top: 0;
-    right: 0;
-    width: 280px;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
     height: 100vh;
-    background: var(--glass-bg-strong);
-    backdrop-filter: blur(var(--glass-blur-strong)) saturate(1.25);
-    -webkit-backdrop-filter: blur(var(--glass-blur-strong)) saturate(1.25);
-    border-left: 1px solid var(--glass-border);
+    height: 100dvh;
+    background: var(--color-bg);
     flex-direction: column;
-    padding: calc(70px + var(--space-xl)) var(--space-xl) var(--space-xl);
-    box-shadow: -8px 0 32px rgba(74, 107, 92, 0.15), var(--glass-highlight);
-    transform: translateX(100%);
-    transition: transform var(--transition);
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: var(--space-m);
+    padding: calc(90px + var(--space-l)) var(--space-xl) calc(var(--space-2xl) + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition), visibility 0s linear 0.35s;
   }
-  .header__nav.is-open { transform: translateX(0); }
+  .header__nav.is-open {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--transition), visibility 0s;
+  }
+  .header__nav a { font-size: 1.15rem; padding: 0.35rem 0; }
   .header__burger { display: flex; }
+  .header__burger span { transition: transform var(--transition), opacity var(--transition); }
+  .header__burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .header__burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .header__burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
   .slider-section__slide { flex: 0 0 min(280px, 90vw); }
 }
 

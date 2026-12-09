@@ -440,11 +440,8 @@
 }
 
 @media (max-width: 768px) {
-  .home-page .header__nav {
-    background: #f5eee3;
-    border-left: 1px solid var(--home-line);
-    box-shadow: -1rem 0 2.5rem rgba(32, 36, 31, 0.14);
-  }
+  .home-page .header__nav { background: #f5eee3; gap: 1.1rem; }
+  .home-page .header__nav a { font-size: 0.95rem; }
 
   .home-page .header__burger span { background: var(--home-ink); }
   .home-page .temoignages-video__item:nth-child(even) { transform: none; }
